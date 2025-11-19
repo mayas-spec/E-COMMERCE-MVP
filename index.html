@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Page - E-Commerce MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <h2>ShopMVP</h2>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="nav-link">Home</a>
+          <a href="#" class="nav-link">Products</a>
+          <a href="#" class="nav-link">About</a>
+          <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Shopping Cart</h3>
+        <button class="close-cart" onclick="toggleCart()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <strong>Total: $<span id="cartTotal">0.00</span></strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container">
+      <!-- Product Section -->
+      <section class="product-section">
+        <div class="product-container">
+          <!-- Product Images -->
+          <div class="product-images">
+            <div class="main-image">
+              <img
+                id="mainImage"
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                alt="Nike Air Force 1"
+              />
+              <div class="image-zoom" id="imageZoom"></div>
+            </div>
+            <div class="thumbnail-images">
+              <img
+                class="thumbnail active"
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100"
+                alt="Nike Air Force 1 - View 1"
+                onclick="changeMainImage(this)"
+              />
+              <img
+                class="thumbnail"
+                src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=100"
+                alt="Nike Air Force 1 - View 2"
+                onclick="changeMainImage(this)"
+              />
+              <img
+                class="thumbnail"
+                src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=100"
+                alt="Nike Air Force 1 - View 3"
+                onclick="changeMainImage(this)"
+              />
+              <img
+                class="thumbnail"
+                src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=100"
+                alt="Nike Air Force 1 - View 4"
+                onclick="changeMainImage(this)"
+              />
+            </div>
+          </div>
+
+          <!-- Product Details -->
+          <div class="product-details">
+            <div class="product-badge">Best Seller</div>
+            <h1 class="product-title">Nike Air Force 1 '07</h1>
+            <div class="product-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="rating-text">(4.5) - 248 reviews</span>
+            </div>
+
+            <div class="product-pricing">
+              <span class="current-price">$90.00</span>
+              <span class="original-price">$120.00</span>
+              <span class="discount">25% OFF</span>
+            </div>
+
+            <div class="product-description">
+              <p>
+                The Nike Air Force 1 '07 is a classic sneaker that combines
+                timeless style with modern comfort. Featuring premium leather
+                construction and the iconic Air-Sole unit for cushioning, this
+                versatile shoe is perfect for everyday wear.
+              </p>
+            </div>
+
+            <!-- Product Options -->
+            <div class="product-options">
+              <div class="option-group">
+                <label class="option-label">Color:</label>
+                <div class="color-options">
+                  <button
+                    class="color-option active"
+                    data-color="white"
+                    style="background-color: #ffffff"
+                    title="White"
+                  ></button>
+                  <button
+                    class="color-option"
+                    data-color="black"
+                    style="background-color: #000000"
+                    title="Black"
+                  ></button>
+                  <button
+                    class="color-option"
+                    data-color="red"
+                    style="background-color: #dc2626"
+                    title="Red"
+                  ></button>
+                  <button
+                    class="color-option"
+                    data-color="blue"
+                    style="background-color: #2563eb"
+                    title="Blue"
+                  ></button>
+                </div>
+              </div>
+
+              <div class="option-group">
+                <label class="option-label">Size:</label>
+                <div class="size-options">
+                  <button class="size-option" data-size="7">7</button>
+                  <button class="size-option" data-size="8">8</button>
+                  <button class="size-option active" data-size="9">9</button>
+                  <button class="size-option" data-size="10">10</button>
+                  <button class="size-option" data-size="11">11</button>
+                  <button class="size-option" data-size="12">12</button>
+                </div>
+              </div>
+
+              <div class="option-group">
+                <label class="option-label">Quantity:</label>
+                <div class="quantity-selector">
+                  <button class="quantity-btn" onclick="changeQuantity(-1)">
+                    -
+                  </button>
+                  <input
+                    type="number"
+                    id="quantity"
+                    value="1"
+                    min="1"
+                    max="10"
+                    readonly
+                  />
+                  <button class="quantity-btn" onclick="changeQuantity(1)">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="product-actions">
+              <button class="add-to-cart-btn" onclick="addToCart()">
+                <i class="fas fa-shopping-cart"></i>
+                Add to Cart
+              </button>
+              <button class="wishlist-btn" onclick="toggleWishlist()">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+
+            <!-- Product Features -->
+            <div class="product-features">
+              <div class="feature">
+                <i class="fas fa-truck"></i>
+                <span>Free shipping over $75</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-undo"></i>
+                <span>30-day returns</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <span>2-year warranty</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Information Tabs -->
+      <section class="product-info">
+        <div class="tabs">
+          <button class="tab-button active" onclick="showTab('description')">
+            Description
+          </button>
+          <button class="tab-button" onclick="showTab('specifications')">
+            Specifications
+          </button>
+          <button class="tab-button" onclick="showTab('reviews')">
+            Reviews
+          </button>
+        </div>
+
+        <div class="tab-content">
+          <div id="description" class="tab-panel active">
+            <h3>Product Description</h3>
+            <p>
+              The Nike Air Force 1 '07 brings you a timeless classic with a
+              fresh perspective. This legendary basketball shoe features premium
+              leather upper for durability and style, while the Air-Sole unit in
+              the heel provides lightweight cushioning. The rubber outsole with
+              pivot points offers excellent traction and durability.
+            </p>
+            <ul>
+              <li>Premium leather upper for durability and style</li>
+              <li>Air-Sole unit in the heel for lightweight cushioning</li>
+              <li>Rubber outsole with pivot points for traction</li>
+              <li>Perforated toe box for breathability</li>
+              <li>Classic basketball-inspired design</li>
+            </ul>
+          </div>
+
+          <div id="specifications" class="tab-panel">
+            <h3>Specifications</h3>
+            <table class="specs-table">
+              <tr>
+                <td>Brand</td>
+                <td>Nike</td>
+              </tr>
+              <tr>
+                <td>Model</td>
+                <td>Air Force 1 '07</td>
+              </tr>
+              <tr>
+                <td>Material</td>
+                <td>Premium Leather</td>
+              </tr>
+              <tr>
+                <td>Sole Material</td>
+                <td>Rubber</td>
+              </tr>
+              <tr>
+                <td>Closure Type</td>
+                <td>Lace-up</td>
+              </tr>
+              <tr>
+                <td>Care Instructions</td>
+                <td>Wipe with damp cloth</td>
+              </tr>
+            </table>
+          </div>
+
+          <div id="reviews" class="tab-panel">
+            <h3>Customer Reviews</h3>
+            <div class="reviews-container">
+              <div class="review">
+                <div class="review-header">
+                  <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                  <span class="review-author">Sarah M.</span>
+                </div>
+                <p class="review-text">
+                  "Amazing quality and comfort! These shoes are perfect for
+                  everyday wear and the classic design goes with everything."
+                </p>
+              </div>
+              <div class="review">
+                <div class="review-header">
+                  <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                  </div>
+                  <span class="review-author">Mike D.</span>
+                </div>
+                <p class="review-text">
+                  "Great shoes, very comfortable. Sizing is accurate. Only minor
+                  complaint is they can be a bit stiff initially."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+      <i class="fas fa-check-circle"></i>
+      <span>Item added to cart successfully!</span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

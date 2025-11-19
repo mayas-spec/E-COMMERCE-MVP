@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ product.name }} - ShopEase</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <h2>ShopEase</h2>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="nav-link">Home</a>
+          <a href="#" class="nav-link">Products</a>
+          <a href="#" class="nav-link">About</a>
+          <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Shopping Cart</h3>
+        <button class="close-cart" onclick="toggleCart()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <strong>Total: $<span id="cartTotal">0.00</span></strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+      </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+      <i class="fas fa-check-circle"></i>
+      <span>Item added to cart successfully!</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Product Section -->
+      <section class="product-section">
+        <div class="product-container">
+          <!-- Product Images -->
+          <div class="product-images">
+            <div class="main-image">
+              <img
+                id="mainImage"
+                src="{{ product.images[0] }}"
+                alt="{{ product.name }}"
+              />
+              <div
+                id="imageZoom"
+                style="
+                  display: none;
+                  position: absolute;
+                  top: 0;
+                  left: 100%;
+                  width: 100%;
+                  height: 100%;
+                  background-size: 200%;
+                  border: 1px solid #ddd;
+                  pointer-events: none;
+                  z-index: 10;
+                "
+              ></div>
+            </div>
+            <div class="thumbnail-images">
+              {% for image in product.images %}
+              <img
+                src="{{ image.replace('w=500', 'w=100') }}"
+                alt="{{ product.name }}"
+                class="thumbnail {% if loop.first %}active{% endif %}"
+                onclick="changeMainImage(this)"
+              />
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Product Details -->
+          <div class="product-details">
+            <span class="product-badge">Best Seller</span>
+
+            <h1 class="product-title">{{ product.name }}</h1>
+
+            <div class="product-rating">
+              <div class="stars">
+                {% for i in range(5) %} {% if i < product.rating %}
+                <i class="fas fa-star"></i>
+                {% else %}
+                <i class="far fa-star"></i>
+                {% endif %} {% endfor %}
+              </div>
+              <span class="rating-text"
+                >({{ product.reviews_count }} reviews)</span
+              >
+            </div>
+
+            <div class="product-pricing">
+              <span class="current-price"
+                >${{ "%.2f"|format(product.price) }}</span
+              >
+              <span class="original-price"
+                >${{ "%.2f"|format(product.original_price) }}</span
+              >
+              <span class="discount"
+                >{{ "%.0f"|format((1 - product.price / product.original_price) *
+                100) }}% OFF</span
+              >
+            </div>
+
+            <p class="product-description">{{ product.description }}</p>
+
+            <!-- Product Options -->
+            <div class="product-options">
+              <!-- Color Selection -->
+              <div class="option-group">
+                <label class="option-label">Color:</label>
+                <div class="color-options">
+                  {% for color in product.colors %}
+                  <div
+                    class="color-option {% if loop.first %}active{% endif %}"
+                    data-color="{{ color }}"
+                    style="background-color: {{ color }}"
+                    onclick="selectColor(this)"
+                  ></div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <!-- Size Selection -->
+              <div class="option-group">
+                <label class="option-label">Size:</label>
+                <div class="size-options">
+                  {% for size in product.sizes %}
+                  <button
+                    class="size-option {% if size == '9' %}active{% endif %}"
+                    data-size="{{ size }}"
+                    onclick="selectSize(this)"
+                  >
+                    {{ size }}
+                  </button>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <!-- Quantity Selection -->
+              <div class="option-group">
+                <label class="option-label">Quantity:</label>
+                <div class="quantity-selector">
+                  <button class="quantity-btn" onclick="changeQuantity(-1)">
+                    -
+                  </button>
+                  <input
+                    type="number"
+                    id="quantity"
+                    value="1"
+                    min="1"
+                    max="10"
+                  />
+                  <button class="quantity-btn" onclick="changeQuantity(1)">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="product-actions">
+              <button class="add-to-cart-btn" onclick="addToCart()">
+                <i class="fas fa-shopping-cart"></i>
+                Add to Cart
+              </button>
+              <button class="wishlist-btn" onclick="toggleWishlist()">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+
+            <!-- Product Features -->
+            <div class="product-features">
+              {% for feature in product.features %}
+              <div class="feature">
+                <i class="fas fa-check"></i>
+                <span>{{ feature }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Information Tabs -->
+      <section class="product-info">
+        <div class="tabs">
+          <button class="tab-button active" onclick="showTab('description')">
+            Description
+          </button>
+          <button class="tab-button" onclick="showTab('specifications')">
+            Specifications
+          </button>
+          <button class="tab-button" onclick="showTab('reviews')">
+            Reviews
+          </button>
+        </div>
+
+        <div class="tab-content">
+          <!-- Description Tab -->
+          <div id="description" class="tab-panel active">
+            <h3>Product Description</h3>
+            <p>{{ product.description }}</p>
+            <h4>Features:</h4>
+            <ul>
+              {% for feature in product.features %}
+              <li>{{ feature }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <!-- Specifications Tab -->
+          <div id="specifications" class="tab-panel">
+            <h3>Specifications</h3>
+            <table class="specs-table">
+              {% for key, value in product.specifications.items() %}
+              <tr>
+                <td>{{ key }}</td>
+                <td>{{ value }}</td>
+              </tr>
+              {% endfor %}
+            </table>
+          </div>
+
+          <!-- Reviews Tab -->
+          <div id="reviews" class="tab-panel">
+            <h3>Customer Reviews</h3>
+            <div class="reviews-container">
+              {% for review in product.reviews %}
+              <div class="review">
+                <div class="review-header">
+                  <div class="review-stars">
+                    {% for i in range(5) %} {% if i < review.rating %}
+                    <i class="fas fa-star"></i>
+                    {% else %}
+                    <i class="far fa-star"></i>
+                    {% endif %} {% endfor %}
+                  </div>
+                  <span class="review-author">{{ review.author }}</span>
+                </div>
+                <p class="review-text">{{ review.text }}</p>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pass product data to JavaScript -->
+    <script>
+      window.productData = {{ product|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
